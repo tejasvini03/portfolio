@@ -9,7 +9,6 @@ import Achievements from "./components/Achievements";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Project from "./components/Project";
 
 
 export default function App() {
@@ -20,7 +19,7 @@ export default function App() {
         <Hero />
         <About />
         <Education />
-        <Projects />
+
         <Experience />
         <Achievements />
         <Skills />

@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #5a3fff, #9d4edd);
+  color: white;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+}
+.logo span {
+  color: #ffee8c;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+.nav-links a:hover {
+  color: #ffee8c;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 0;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  font-weight: 700;
+}
+.hero-text span {
+  color: #ffee8c;
+}
+.hero-text p {
+  margin: 10px 0;
+  opacity: 0.9;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: #ffee8c;
+  color: #222;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  margin-top: 15px;
+  display: inline-block;
+}
+
+/* Hero Image */
+.hero-img img {
+  width: 300px;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+}
+
+/* Sections */
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 40px 0 20px;
+}
+
+/* About */
+.about p {
+  max-width: 700px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Skills */
+.skill-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.skill-box span {
+  padding: 10px 16px;
+  background: white;
+  color: #333;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Contact */
+.contact p {
+  font-size: 18px;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+
+/* Responsive */
+@media(max-width: 900px){
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}

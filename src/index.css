@@ -1,0 +1,91 @@
+/* fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg-0: linear-gradient(135deg,#0f0f1a 0%, #091026 100%);
+  --accent1: #ff4df0;
+  --accent2: #6c63ff;
+  --glass: rgba(255,255,255,0.06);
+  --muted: #cfcfd6;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{
+  font-family:'Poppins',sans-serif;
+  background: var(--bg-0);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--accent2);text-decoration:none}
+.container{width:92%;max-width:1200px;margin:0 auto}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(10,10,20,0.3), rgba(10,10,20,0.15));
+  z-index:1000;
+}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 4%}
+.brand, .brand span{font-weight:700}
+.brand span{color:var(--accent1)}
+.nav-links{display:flex;gap:20px}
+.nav-links a{color:#fff;padding:8px 6px;border-radius:6px;transition:all .2s}
+.nav-links a:hover{color:var(--accent1);background:rgba(255,77,240,0.06)}
+
+/* HERO */
+.hero{display:flex;gap:40px;align-items:center;padding:120px 4% 60px}
+.hero-left{flex:1}
+.hero-right{width:380px;flex-shrink:0;display:flex;justify-content:center;align-items:center}
+.hero h1{font-size:44px;line-height:1.05;margin-bottom:10px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+.hero h3{font-weight:500;opacity:0.9;margin-bottom:14px}
+.lead{color:var(--muted);max-width:680px;line-height:1.6}
+.hero-cta{margin-top:18px;display:flex;gap:12px;align-items:center}
+.btn{padding:10px 18px;border-radius:28px;font-weight:600;display:inline-block}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;}
+.btn.outline{border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff}
+
+/* photo frame */
+.photo-frame{width:300px;height:380px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;justify-content:center;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(0);transition:transform .6s}
+.photo-frame:hover img{transform:translateY(-6px)}
+
+/* sections */
+.section{padding:80px 4%}
+.section-title{font-size:32px;margin-bottom:18px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+.section.alt{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));}
+
+/* grids & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card, .project, .edu-card{background:var(--glass);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(8px)}
+.project h3{margin-bottom:6px}
+.link{display:inline-block;margin-top:10px;color:var(--accent2)}
+
+/* timeline */
+.timeline{display:block}
+.timeline-item{margin-bottom:18px;padding-left:10px;border-left:3px solid rgba(108,99,255,0.12)}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.skill-card{padding:16px;background:rgba(255,255,255,0.03);border-radius:10px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.contact .card{padding:16px;text-align:center}
+.socials{margin-top:18px;display:flex;gap:14px;justify-content:center}
+.socials a{color:var(--accent2);padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+/* footer */
+.footer{padding:22px 4%;text-align:center;color:#aaa;margin-top:40px;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* responsive */
+@media (max-width: 900px){
+  .hero{flex-direction:column; padding:100px 4% 40px}
+  .hero-right{width:260px}
+  .nav-inner{padding:12px 6%}
+  .nav-links{display:none}
+}

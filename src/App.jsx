@@ -8,7 +8,7 @@ import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+
 import "./App.css";
 
 export default function App() {
@@ -25,7 +25,7 @@ export default function App() {
         <Achievements />
         <Contact />
       </main>
-      <Footer />
+      
     </div>
   );
 }

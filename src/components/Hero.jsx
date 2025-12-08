@@ -1,33 +1,85 @@
-import React from "react";
+import React, { useEffect } from "react";
+import "../components/componentStyles.css";
+import photo from "../assets/your-photo.jpg"; // replace if needed
+import resume from "../assets/resume.pdf"; // <-- ADD your resume file to assets folder
 
 export default function Hero() {
-    return (
-        <section id="hero" className="hero">
-            <div className="hero-left">
-                <h1>Hi, I'm <span>Tejasvini Shelke</span></h1>
-                <h3>Front-End Web Developer • CSE Student</h3>
-                <p className="lead">
-                    Enthusiastic and detail-oriented third-year Computer Science and Engineering student
-                    with a CGPA of <strong>8.75</strong>. Specializing in HTML, CSS, JavaScript & Bootstrap.
-                </p>
-
-                <div className="hero-cta">
-                    <a className="btn primary" href="#projects">View Projects</a>
-                    <a className="btn outline" href="/resume.pdf" target="_blank" rel="noreferrer">Download Resume</a>
-                </div>
-
-                <div className="contact-row">
-                    <div><strong>Phone:</strong> +91 8766742282</div>
-                    <div><strong>Email:</strong> tejasvinishelke91@gmail.com</div>
-                </div>
-            </div>
-
-            <div className="hero-right">
-                {/* Photo from public folder */}
-                <div className="photo-frame">
-                    <img src="/your-photo.jpg" alt="Tejasvini Shelke" />
-                </div>
-            </div>
-        </section>
+  useEffect(() => {
+    const el = document.querySelectorAll(".fade-up");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("in-view");
+        });
+      },
+      { threshold: 0.18 }
     );
+    el.forEach((e) => obs.observe(e));
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section className="hero">
+      <div className="hero-card fade-up">
+        <p className="eyebrow">Hello, I'm</p>
+
+        <h2 className="hero-title">
+          <span className="accent">Tejasvini Shelke</span>
+        </h2>
+
+        <p className="hero-desc">
+          Final-year Computer Science & Engineering student. Front-End Developer specializing in React, responsive UI, and accessible design.
+        </p>
+
+        {/* Contact Info */}
+        <div className="info-row">
+          <div>📞 <strong>+91 8766742282</strong></div>
+          <div>✉️ <strong>tejasvinishelke91@gmail.com</strong></div>
+          <div>📍 <strong>Kolhapur, India</strong></div>
+        </div>
+
+        {/* Buttons */}
+        <div className="actions">
+          <a className="btn btn-primary" href="#projects">View Projects</a>
+
+          {/* DOWNLOAD RESUME */}
+          <a
+            className="btn btn-ghost"
+            href={resume}
+            download="Tejasvini-Shelke-Resume.pdf" // Forces download
+          >
+            Download Resume
+          </a>
+        </div>
+
+        {/* Social Links */}
+        <div className="small-muted">
+          LinkedIn:{" "}
+          <a
+            href="https://www.linkedin.com/in/tejasvini-shelke-40877b26a/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-link"
+          >
+            <strong>Tejasvini03</strong>
+          </a>
+          &nbsp; | &nbsp;
+          HackerRank:{" "}
+          <a
+            href="https://www.hackerrank.com/profile/tejasvinishelke1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-link"
+          >
+            <strong>Tejasvini03</strong>
+          </a>
+        </div>
+      </div>
+
+      {/* Profile Photo */}
+      <div className="photo-frame fade-up">
+        <img src={photo} alt="Profile" className="profile" />
+      </div>
+    </section>
+  );
 }

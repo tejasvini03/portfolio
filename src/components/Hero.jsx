@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import "../components/componentStyles.css";
-import photo from "../assets/your-photo.jpg"; // replace if needed
-import resume from "../assets/resume.pdf"; // <-- ADD your resume file to assets folder
+import photo from "../assets/your-photo.jpg"; 
+import resume from "../assets/resume.pdf"; 
 
 export default function Hero() {
   useEffect(() => {
@@ -42,37 +42,38 @@ export default function Hero() {
         <div className="actions">
           <a className="btn btn-primary" href="#projects">View Projects</a>
 
-          {/* DOWNLOAD RESUME */}
           <a
             className="btn btn-ghost"
             href={resume}
-            download="Tejasvini-Shelke-Resume.pdf" // Forces download
+            download="Tejasvini-Shelke-Resume.pdf"
           >
             Download Resume
           </a>
         </div>
 
         {/* Social Links */}
-        <div className="small-muted">
-          LinkedIn:{" "}
-          <a
-            href="https://www.linkedin.com/in/tejasvini-shelke-40877b26a/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-          >
-            <strong>Tejasvini03</strong>
-          </a>
-          &nbsp; | &nbsp;
-          HackerRank:{" "}
-          <a
-            href="https://www.hackerrank.com/profile/tejasvinishelke1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-          >
-            <strong>Tejasvini03</strong>
-          </a>
+        <div className="social-links-hero">
+          <div className="social-item">
+            <span>LinkedIn:</span>
+            <a
+              href="https://www.linkedin.com/in/tejasvini-shelke-40877b26a/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>Tejasvini03</strong>
+            </a>
+          </div>
+
+          <div className="social-item">
+            <span>HackerRank:</span>
+            <a
+              href="https://www.hackerrank.com/profile/tejasvinishelke1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>Tejasvini03</strong>
+            </a>
+          </div>
         </div>
       </div>
 

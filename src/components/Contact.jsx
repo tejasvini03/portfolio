@@ -22,7 +22,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="band yellow">
+    <section id="contact" className="band soft">
       <div className="wrap contact">
         <div data-reveal>
           <h2>Get in touch</h2>
@@ -42,7 +42,7 @@ export default function Contact() {
           <input id="c-email" type="email" name="email" autoComplete="email" required />
           <label htmlFor="c-message">Message</label>
           <textarea id="c-message" name="message" rows="5" required />
-          <button className="btn btn-blue" type="submit" disabled={state === "sending"}>
+          <button className="btn btn-main" type="submit" disabled={state === "sending"}>
             {state === "sending" ? "Sending…" : "Send message"}
           </button>
           <p className={`form-status ${state}`} role="status">

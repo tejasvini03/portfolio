@@ -1,14 +1,14 @@
 /* Global resets and colours */
 :root {
   color-scheme: light;
-  --blue: #1b3bd1;
-  --blue-deep: #142ca3;
-  --yellow: #ffc629;
-  --red: #ef3e36;
-  --ink: #111633;
-  --muted: #4b5170;
-  --pale: #e9efff;
-  --line: #d3dbf3;
+  --main: #eb6b34;
+  --main-deep: #ad4010;
+  --accent: #eb6b34;
+  --clay: #eb6b34;
+  --ink: #2a211c;
+  --muted: #65574e;
+  --pale: #fef3ed;
+  --line: #f7dccf;
   --display: "Gabarito", "Trebuchet MS", system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -26,4 +26,4 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }

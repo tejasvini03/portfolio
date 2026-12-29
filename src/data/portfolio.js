@@ -91,42 +91,44 @@ export const projects = [
     note: "Professional work at Zestorm Technology",
   },
   {
+    title: "Smart QR Code Projects",
+    art: "qr",
+    wide: true,
+    text: "Scan a QR code and the right page opens. Each project below is live.",
+    items: [
+      { title: "Student ID System", text: "Quick identification and secure access for playgroup students.", href: "https://student-management-2-teal.vercel.app/" },
+      { title: "Mango Tree Guide", text: "Tree identification with detailed information for visitors.", href: "https://mongo-tree.vercel.app/" },
+      { title: "Pudina Plant Guide", text: "A scannable guide to the Pudina (mint) plant.", href: "https://pudina-zeta.vercel.app/" },
+      { title: "Brother Chinese Center", text: "A QR code system for the Brother Chinese Center.", href: "https://brother-s-chinese-center.vercel.app/" },
+    ],
+  },
+  {
     title: "Web-Based Placement Portal",
     art: "placement",
     text: "Company profiles, job postings and analytics dashboards for campus placements. In progress, as Front-End Developer.",
     tech: ["HTML", "CSS", "JavaScript"],
-    links: [{ label: "View code", href: "https://github.com/tejasvini03/E-placement-Cell" }],
+    code: "https://github.com/tejasvini03/E-placement-Cell",
   },
   {
     title: "E-Restaurant Website",
     art: "restaurant",
     text: "A responsive website for online ordering and menu management, built as Front-End Developer.",
     tech: ["HTML", "CSS", "Bootstrap"],
-    links: [{ label: "View code", href: "https://github.com/tejasvini03/E-reataurant/tree/main/project_sy/project_sy" }],
-  },
-  {
-    title: "Smart QR Code Projects",
-    art: "qr",
-    text: "Three QR systems: student ID for a playgroup, tree identification for visitors, and one for the Brother Chinese Center.",
-    links: [
-      { label: "Student ID", href: "https://student-management-2-teal.vercel.app/" },
-      { label: "Trees", href: "https://mongo-tree.vercel.app/" },
-      { label: "Chinese Center", href: "https://brother-s-chinese-center.vercel.app/" },
-    ],
+    code: "https://github.com/tejasvini03/E-reataurant/tree/main/project_sy/project_sy",
   },
   {
     title: "RFID Student Attendance",
     art: "rfid",
     text: "A responsive interface connected to a database for real-time attendance, with NodeMCU hardware integration.",
     tech: ["HTML", "CSS", "JavaScript", "NodeMCU"],
-    links: [{ label: "View code", href: "https://github.com/tejasvini03/Student-Attendenace-System" }],
+    code: "https://github.com/tejasvini03/Student-Attendenace-System",
   },
   {
     title: "Flood Relief Allocation",
     art: "flood",
     text: "Real-time matching of relief resources to affected areas, with a web dashboard and a mobile app.",
     tech: ["React", "Flutter", "Node.js", "MongoDB"],
-    links: [{ label: "View code", href: "https://github.com/tejasvini03/flood-relief-system" }],
+    code: "https://github.com/tejasvini03/flood-relief-system",
   },
 ];
 
@@ -154,7 +156,7 @@ export const education = [
 export const achievements = [
   { medal: "gold", title: "Gold Badge in SQL", text: "HackerRank, for database querying", href: profile.hackerrank },
   { medal: "silver", title: "Silver Badge in Problem Solving", text: "HackerRank, for algorithmic skills", href: profile.hackerrank },
-  { medal: "blue", title: "C++ Certification", text: "Fundamental programming skills" },
+  { medal: "orange", title: "C++ Certification", text: "Fundamental programming skills" },
 ];
 
 export const leadership = [

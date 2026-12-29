@@ -1,7 +1,7 @@
 import React from "react";
 
 // Small drawings for the project cards. Parts with an "a-..." class move on hover (see App.css).
-const INK = "#111633", BLUE = "#1b3bd1", SKY = "#6fb4ff", YELLOW = "#ffc629", RED = "#ef3e36", GREEN = "#22a35a", WHITE = "#fff";
+const INK = "#2a211c", BLUE = "#eb6b34", SKY = "#fbd3c1", YELLOW = "#ffc7a8", RED = "#eb6b34", GREEN = "#f4a27f", WHITE = "#fff";
 
 const QR = ["1110101", "1010011", "1110110", "0001001", "1101110", "0110011", "1011101"];
 
@@ -12,7 +12,7 @@ const ART = {
       <rect x="46" y="34" width="228" height="150" rx="10" fill={WHITE} />
       <path d="M46 44a10 10 0 0 1 10-10h38v150H56a10 10 0 0 1-10-10z" fill={BLUE} />
       {[56, 74, 92, 110].map((y) => <rect key={y} x="56" y={y} width={y === 56 ? 28 : 22} height="6" rx="3" fill={y === 56 ? YELLOW : SKY} />)}
-      {[0, 1, 2].map((i) => <rect key={i} x={106 + i * 54} y="48" width="46" height="30" rx="5" fill={[SKY, YELLOW, "#ffb3ae"][i]} />)}
+      {[0, 1, 2].map((i) => <rect key={i} x={106 + i * 54} y="48" width="46" height="30" rx="5" fill={[SKY, YELLOW, "#fde3d8"][i]} />)}
       <g className="a-bars">
         {[34, 52, 42, 66, 58, 78].map((h, i) => <rect key={i} x={108 + i * 26} y={170 - h} width="16" height={h} rx="3" fill={i === 5 ? RED : BLUE} />)}
       </g>
@@ -43,7 +43,7 @@ const ART = {
       <g className="a-tap"><rect x="58" y="84" width="112" height="74" rx="10" fill={YELLOW} /><circle cx="84" cy="112" r="12" fill={INK} /><path d="M66 142a18 18 0 0 1 36 0z" fill={INK} /><path d="M114 106h42M114 120h30" stroke={INK} strokeWidth="6" strokeLinecap="round" /></g>
       <g className="a-waves" fill="none" stroke={WHITE} strokeWidth="8" strokeLinecap="round"><path d="M196 100a28 28 0 0 1 0 42" /><path d="M214 82a54 54 0 0 1 0 78" /><path d="M232 64a80 80 0 0 1 0 114" /></g>
     </>) },
-  flood: { bg: "#ffd9d6", draw: (
+  flood: { bg: "#fdeae1", draw: (
     <>
       <path d="M116 128V84l44-34 44 34v44z" fill={WHITE} /><path d="m104 90 56-46 56 46" fill="none" stroke={RED} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" /><rect x="148" y="92" width="24" height="40" fill={INK} />
       <g className="a-drift"><path d="M-200 134q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V400H-200z" fill={SKY} /></g>

@@ -3,7 +3,6 @@ import photo from "../assets/your-photo.jpg";
 import resume from "../assets/resume.pdf";
 import { profile } from "../data/portfolio";
 import { useRotatingIndex } from "../hooks";
-import Parasol from "./Parasol";
 
 export default function Hero() {
   const index = useRotatingIndex(profile.buildsWith.length, 2200);
@@ -31,7 +30,7 @@ export default function Hero() {
           </p>
 
           <div className="actions">
-            <a className="btn btn-yellow" href="#projects">View projects</a>
+            <a className="btn btn-accent" href="#projects">View projects</a>
             <a className="btn btn-line" href={resume} download="Tejasvini-Shelke-Resume.pdf">Download resume</a>
           </div>
 
@@ -43,8 +42,7 @@ export default function Hero() {
         </div>
 
         <div className="hero-photo">
-          <Parasol />
-          <div className="photo-arch">
+          <div className="photo-card">
             <img src={photo} alt={`Portrait of ${profile.name}`} width="1280" height="576" fetchPriority="high" />
           </div>
         </div>

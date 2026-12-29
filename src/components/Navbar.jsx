@@ -1,40 +1,62 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { profile } from "../data/portfolio";
+import { useActiveSection } from "../hooks";
+
+const LINKS = [
+  ["about", "About"],
+  ["skills", "Skills"],
+  ["experience", "Experience"],
+  ["projects", "Projects"],
+  ["education", "Education"],
+  ["achievements", "Achievements"],
+  ["contact", "Contact"],
+];
+const IDS = ["top", ...LINKS.map(([id]) => id)];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(IDS);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <nav className="nav">
+    <header className="nav">
       <div className="nav-inner">
-        <div className="brand">
-          <div className="brand-mark">T</div>
-          <div className="brand-title">
-            <h1>Tejasvini Shelke</h1>
-            <p>Front-End Developer</p>
-          </div>
-        </div>
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">T</span>
+          {profile.name}
+        </a>
 
-        {/* Hamburger */}
-        <div
-          className={`hamburger ${open ? "open" : ""}`}
+        <button
+          type="button"
+          className={`menu-btn ${open ? "open" : ""}`}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+          <span /><span /><span />
+        </button>
 
-        {/* Nav Links */}
-        <div className={`nav-links ${open ? "open" : ""}`}>
-          <a href="#about" onClick={() => setOpen(false)}>About</a>
-          <a href="#projects" onClick={() => setOpen(false)}>Projects</a>
-          <a href="#skills" onClick={() => setOpen(false)}>Skills</a>
-          <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
-            <a href="#experience" onClick={() => setOpen(false)}>Experience</a>
-          <a href="#achievements" onClick={() => setOpen(false)}>Achievements</a>
-          <a href="#education" onClick={() => setOpen(false)}>Education</a>
-        </div>
+        <nav id="site-menu" className={`nav-links ${open ? "open" : ""}`} aria-label="Main">
+          {LINKS.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={active === id ? "active" : ""}
+              aria-current={active === id ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
-    </nav>
+      <div className="page-progress" aria-hidden="true" />
+    </header>
   );
 }

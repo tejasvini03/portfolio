@@ -1,26 +1,23 @@
 import React from "react";
-import "../components/componentStyles.css";
+import { education } from "../data/portfolio";
 
 export default function Education() {
   return (
-    <section id="education" className="section">
-      <h3 className="section-title">Education</h3>
-
-      <div className="timeline">
-        <div className="card fade-up">
-          <h4>Bachelor of Computer Science</h4>
-          <p className="small-muted">Sharad Institute of Technology, Yadrav | Expected Graduation: 2026</p>
-        </div>
-
-        <div className="card fade-up">
-          <h4>Secondary Education (HSC)</h4>
-          <p className="small-muted">Gopal Krishna Gokhale College, Kolhapur | Percentage: 77.33% | Year: 2020</p>
-        </div>
-
-        <div className="card fade-up">
-          <h4>Primary Education (SSC)</h4>
-          <p className="small-muted">Chattrapati Shahu Vidyalaya, Kolhapur | Percentage: 80.60%</p>
-        </div>
+    <section id="education" className="band ink">
+      <div className="wrap">
+        <h2 data-reveal>Education</h2>
+        <ul className="education">
+          {education.map((e, i) => (
+            <li key={e.title} data-reveal style={{ "--d": `${i * 90}ms` }}>
+              <strong className="score">{e.score}{e.unit && <small> {e.unit}</small>}</strong>
+              <div>
+                <h3>{e.title}</h3>
+                <p>{e.place}</p>
+              </div>
+              <span className="year">{e.year}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

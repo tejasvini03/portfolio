@@ -1,73 +1,54 @@
 import React, { useState } from "react";
-import "../components/componentStyles.css";
+import { profile } from "../data/portfolio";
+
+const FORM_URL = "https://getform.io/f/axovojlb";
 
 export default function Contact() {
-  const [status, setStatus] = useState("");
+  const [state, setState] = useState("idle"); // idle | sending | sent | error
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // Prevent page reload
-
-    const form = e.target;
-    const formData = new FormData(form);
-
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState("sending");
     try {
-      const response = await fetch("https://getform.io/f/axovojlb", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (response.ok) {
-        alert("Your message has been sent!"); // Show alert
-        setStatus("Message sent!");
-        form.reset(); // Clear the form
-      } else {
-        alert("Failed to send message. Please try again.");
-        setStatus("Failed to send message.");
-      }
+      const response = await fetch(FORM_URL, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      form.reset();
+      setState("sent");
     } catch (error) {
       console.error(error);
-      alert("Failed to send message. Please try again.");
-      setStatus("Failed to send message.");
+      setState("error");
     }
   };
 
   return (
-    <section id="contact" className="section">
-      <h3 className="section-title">Contact</h3>
-
-      <div className="contact-grid">
-        <div className="card fade-up">
-          <h4 className="accent">Get in touch</h4>
-          <p><strong>Tejasvini Shelke</strong></p>
-          <p>Phone: +91 8766742282</p>
-          <p>Email: tejasvinishelke91@gmail.com</p>
-          <p>Location: Kolhapur, India</p>
-          <p>LinkedIn: Tejasvini03</p>
-          <p>HackerRank: Tejasvini03</p>
+    <section id="contact" className="band yellow">
+      <div className="wrap contact">
+        <div data-reveal>
+          <h2>Get in touch</h2>
+          <p className="lead">Have a role, a project or a question? Send me a message.</p>
+          <dl>
+            <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href={profile.phoneHref}>{profile.phone}</a></dd></div>
+            <div><dt>Location</dt><dd>{profile.location}</dd></div>
+          </dl>
         </div>
 
-        <form className="card contact-form fade-up" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} data-reveal style={{ "--d": "120ms" }}>
           <input type="hidden" name="_captcha" value="false" />
-
-          <label>
-            <div className="small-muted">Your name</div>
-            <input type="text" name="name" placeholder="Your name" required />
-          </label>
-
-          <label>
-            <div className="small-muted">Your email</div>
-            <input type="email" name="email" placeholder="Your email" required />
-          </label>
-
-          <label>
-            <div className="small-muted">Message</div>
-            <textarea name="message" placeholder="Say hi..." rows="5" required></textarea>
-          </label>
-
-          <div style={{ marginTop: 10 }}>
-            <button className="btn btn-primary" type="submit">Send Message</button>
-          </div>
-          {status && <p style={{ color: "green" }}>{status}</p>}
+          <label htmlFor="c-name">Your name</label>
+          <input id="c-name" type="text" name="name" autoComplete="name" required />
+          <label htmlFor="c-email">Your email</label>
+          <input id="c-email" type="email" name="email" autoComplete="email" required />
+          <label htmlFor="c-message">Message</label>
+          <textarea id="c-message" name="message" rows="5" required />
+          <button className="btn btn-blue" type="submit" disabled={state === "sending"}>
+            {state === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p className={`form-status ${state}`} role="status">
+            {state === "sent" && "Message sent. Thank you, I'll get back to you soon."}
+            {state === "error" && `The message could not be sent. Please try again, or email ${profile.email}.`}
+          </p>
         </form>
       </div>
     </section>

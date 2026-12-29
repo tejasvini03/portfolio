@@ -1,4 +1,0 @@
-/* small shared styles per component */
-.section .accent { color: var(--accent); }
-.small-muted { color: #bfbfbf; font-size:14px; }
-.link { color: var(--accent); font-weight:700; }

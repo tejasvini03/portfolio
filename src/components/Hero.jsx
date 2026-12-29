@@ -1,85 +1,53 @@
-import React, { useEffect } from "react";
-import "../components/componentStyles.css";
-import photo from "../assets/your-photo.jpg"; 
-import resume from "../assets/resume.pdf"; 
+import React from "react";
+import photo from "../assets/your-photo.jpg";
+import resume from "../assets/resume.pdf";
+import { profile } from "../data/portfolio";
+import { useRotatingIndex } from "../hooks";
+import Parasol from "./Parasol";
 
 export default function Hero() {
-  useEffect(() => {
-    const el = document.querySelectorAll(".fade-up");
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("in-view");
-        });
-      },
-      { threshold: 0.18 }
-    );
-    el.forEach((e) => obs.observe(e));
-    return () => obs.disconnect();
-  }, []);
+  const index = useRotatingIndex(profile.buildsWith.length, 2200);
 
   return (
-    <section className="hero">
-      <div className="hero-card fade-up">
-        <p className="eyebrow">Hello, I'm</p>
+    <section className="hero" id="top">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="hero-role">{profile.role} in {profile.location}</p>
 
-        <h2 className="hero-title">
-          <span className="accent">Tejasvini Shelke</span>
-        </h2>
+          <h1 aria-label={profile.name}>
+            {profile.name.split(" ").map((word, w) => (
+              <span className="word" key={word} aria-hidden="true">
+                {[...word].map((letter, i) => (
+                  <span className="letter" key={i} style={{ "--i": w * 5 + i }}>{letter}</span>
+                ))}
+              </span>
+            ))}
+          </h1>
 
-        <p className="hero-desc">
-          Final-year Computer Science & Engineering student. Front-End Developer specializing in React, responsive UI, and accessible design.
-        </p>
+          <p className="hero-intro">{profile.intro}</p>
 
-        {/* Contact Info */}
-        <div className="info-row">
-          <div>📞 <strong>+91 8766742282</strong></div>
-          <div>✉️ <strong>tejasvinishelke91@gmail.com</strong></div>
-          <div>📍 <strong>Kolhapur, India</strong></div>
-        </div>
+          <p className="hero-builds" aria-hidden="true">
+            Building with <span className="swap" key={index}>{profile.buildsWith[index]}</span>
+          </p>
 
-        {/* Buttons */}
-        <div className="actions">
-          <a className="btn btn-primary" href="#projects">View Projects</a>
-
-          <a
-            className="btn btn-ghost"
-            href={resume}
-            download="Tejasvini-Shelke-Resume.pdf"
-          >
-            Download Resume
-          </a>
-        </div>
-
-        {/* Social Links */}
-        <div className="social-links-hero">
-          <div className="social-item">
-            <span>LinkedIn:</span>
-            <a
-              href="https://www.linkedin.com/in/tejasvini-shelke-40877b26a/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>Tejasvini03</strong>
-            </a>
+          <div className="actions">
+            <a className="btn btn-yellow" href="#projects">View projects</a>
+            <a className="btn btn-line" href={resume} download="Tejasvini-Shelke-Resume.pdf">Download resume</a>
           </div>
 
-          <div className="social-item">
-            <span>HackerRank:</span>
-            <a
-              href="https://www.hackerrank.com/profile/tejasvinishelke1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>Tejasvini03</strong>
-            </a>
+          <div className="hero-social">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={profile.hackerrank} target="_blank" rel="noopener noreferrer">HackerRank</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
-      </div>
 
-      {/* Profile Photo */}
-      <div className="photo-frame fade-up">
-        <img src={photo} alt="Profile" className="profile" />
+        <div className="hero-photo">
+          <Parasol />
+          <div className="photo-arch">
+            <img src={photo} alt={`Portrait of ${profile.name}`} width="1280" height="576" fetchPriority="high" />
+          </div>
+        </div>
       </div>
     </section>
   );
